@@ -1,0 +1,30 @@
+# Ambientes Virtuais (Venvs)
+# Ignora a pasta venv_mp e quaisquer outras pastas de venv padrão
+venv_mp/
+venv/
+env/
+
+# Arquivos de Cache e Bytecode
+# Ignora a pasta __pycache__ e arquivos .pyc
+__pycache__/
+*.pyc
+*~$
+
+# Arquivos e Pastas de Configuração de IDE
+.vscode/
+.idea/
+
+# Logs e Arquivos de Dados Temporários
+*.log
+*.sqlite3
+
+# Arquivos de Distribuição (build)
+dist/
+build/
+*.egg-info/
+
+# Modelos Grandes (se você tiver treinado e salvo)
+# Se você salvar modelos no seu projeto, é melhor usar o Git LFS,
+# mas se quiser ignorar completamente:
+# *.h5
+# *.tflite
