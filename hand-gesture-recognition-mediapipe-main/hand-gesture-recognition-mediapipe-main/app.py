@@ -140,34 +140,47 @@ def main():
                             pre_processed_point_history_list)
 
                 # Hand sign classification
-                hand_sign_id = keypoint_classifier(pre_processed_landmark_list)
-                if hand_sign_id == 2:  # Point gesture
-                    point_history.append(landmark_list[8])
-                else:
-                    point_history.append([0, 0])
+                # app.py, dentro do loop 'while True'
 
-                # Finger gesture classification
+                # Hand sign classification
+                hand_sign_id = keypoint_classifier(pre_processed_landmark_list)
+                
+                # --- INÍCIO DA CORREÇÃO ---
+                hand_sign_text = ''
+                if 0 <= hand_sign_id < len(keypoint_classifier_labels):
+                    hand_sign_text = keypoint_classifier_labels[hand_sign_id] # <-- 4 ESPAÇOS AQUI
+                else:
+                    # Define como UNKNOWN ou o ID alto para depuração
+                    hand_sign_text = 'UNKNOWN (ID ' + str(hand_sign_id) + ')' # <-- 4 ESPAÇOS AQUI
+                # --- FIM DA CORREÇÃO ---
+                # --- CÓDIGO FALTANTE INSERIDO AQUI ---
+                # Finger gesture classification (Classificação do gesto de dedo)
                 finger_gesture_id = 0
                 point_history_len = len(pre_processed_point_history_list)
                 if point_history_len == (history_length * 2):
                     finger_gesture_id = point_history_classifier(
                         pre_processed_point_history_list)
 
-                # Calculates the gesture IDs in the latest detection
+                # Calculates the gesture IDs in the latest detection (Calcula o ID do gesto mais comum)
                 finger_gesture_history.append(finger_gesture_id)
                 most_common_fg_id = Counter(
                     finger_gesture_history).most_common()
+                # -------------------------------------
 
+                # Drawing part
+                debug_image = draw_bounding_rect(use_brect, debug_image, brect)
+# ...
                 # Drawing part
                 debug_image = draw_bounding_rect(use_brect, debug_image, brect)
                 debug_image = draw_landmarks(debug_image, landmark_list)
                 debug_image = draw_info_text(
-                    debug_image,
-                    brect,
-                    handedness,
-                    keypoint_classifier_labels[hand_sign_id],
-                    point_history_classifier_labels[most_common_fg_id[0][0]],
-                )
+                debug_image,
+                brect,
+                handedness,
+                    # Usa a nova variável corrigida
+                hand_sign_text, # <-- ALINHE ESTA E A PRÓXIMA LINHA COM O NÍVEL ACIMA
+                point_history_classifier_labels[most_common_fg_id[0][0]],
+                ) # <-- ALINHE ESTE PARÊNTESE COM O NÍVEL DA LINHA 1 (debug_image =)
         else:
             point_history.append([0, 0])
 
